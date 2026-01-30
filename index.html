@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Image Generator</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+  <div class="app-layout">
+    <!-- Left Sidebar: Skills & History -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Skills</h2>
+        <div class="search-container">
+          <input type="text" id="historySearch" class="input" placeholder="Search by skill code..."
+            style="font-size: 0.875rem;">
+        </div>
+      </div>
+      <div id="historyList" class="sidebar-content history-list">
+        <!-- Skill groups will be dynamically inserted here -->
+      </div>
+      
+      <!-- API Key Configuration Section -->
+      <div class="api-key-section">
+        <button id="apiKeyToggle" class="api-key-header" aria-label="Toggle API Key section">
+          <svg class="api-key-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+          </svg>
+          <span class="api-key-title">API Key</span>
+          <svg class="api-key-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="apiKeyContent" class="api-key-content">
+          <label class="api-key-label">OpenRouter API Key</label>
+          <input 
+            type="password" 
+            id="apiKeyInput" 
+            class="api-key-input" 
+            placeholder="••••••••••••••••••••••••••••••"
+            autocomplete="off"
+          >
+          <div class="api-key-status" id="apiKeyStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">Not configured</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="header mb-4">
+        <div class="header-row">
+          <div class="header-left">
+            <h1 style="font-size: 1.5rem; margin-bottom: 0;">Math Image Generator</h1>
+          </div>
+          <div class="header-center">
+            <div class="flex justify-center gap-3">
+              <button id="newSkillBtn" type="button" class="btn btn-primary" aria-label="Start a new skill">New Skill</button>
+              <button id="newQuestionBtn" type="button" class="btn btn-secondary" aria-label="Start a new question">New Question</button>
+            </div>
+          </div>
+          <div class="header-right">
+            <div id="currentSkillBadge" class="skill-badge hidden">
+              <span class="skill-badge-label">Skill:</span>
+              <span id="currentSkillCode" class="skill-badge-code">--</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tab Navigation -->
+      <nav class="tab-navigation">
+        <button id="generateTab" class="tab-btn active" data-tab="generate">Generate</button>
+        <button id="editStudioTab" class="tab-btn" data-tab="edit-studio" disabled>Edit Studio</button>
+      </nav>
+
+      <!-- Generate Tab Content -->
+      <div id="generateTabContent" class="tab-content active">
+        <!-- Single Question Form -->
+        <section id="singleQuestionSection" class="w-full max-w-6xl mx-auto">
+          <div class="question-prompt-row">
+            <!-- Left: Question & Skill Code -->
+            <div class="card p-6 question-column">
+              <div class="mb-4">
+                <label class="form-label">Mathematical Question</label>
+                <textarea id="questionText" class="textarea"
+                  placeholder="e.g. 'Tom has 3 apples and 2 bananas...'"></textarea>
+              </div>
+              <!-- Hidden inputs preserved for logic -->
+              <input type="hidden" id="skillCode" value="">
+              <input type="hidden" id="aspect" value="horizontal">
+              <input type="hidden" id="route" value="auto">
+
+              <div class="flex gap-3">
+                <button id="generatePromptBtn" class="btn btn-primary w-full">Generate Prompt</button>
+              </div>
+
+              <div id="generateImagesContainer" class="flex gap-3 mt-4 hidden">
+                <button id="generateImagesBtn" class="btn btn-primary w-full">Generate Image</button>
+                <button id="stopBtn" class="btn btn-destructive hidden">Stop</button>
+              </div>
+            </div>
+
+            <!-- Right: Prompt Preview & Edit Section -->
+            <div id="promptSection" class="prompt-column hidden">
+              <div class="card p-6 h-full prompt-card">
+                <div class="flex justify-between items-center mb-2">
+                  <label class="form-label m-0">Generated Prompt</label>
+                  <button id="regeneratePromptBtn" class="btn btn-ghost btn-sm">
+                    Regenerate
+                  </button>
+                </div>
+                <textarea id="promptText" class="textarea prompt-textarea bg-background" placeholder="Generated prompt..."></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Generated Images Display -->
+        <section id="resultsSection" class="w-full mx-auto">
+          <div id="generatedImages" class="images-grid">
+            <!-- Generated images will be dynamically inserted here -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Edit Studio Tab Content -->
+      <div id="editStudioTabContent" class="tab-content">
+        <section class="w-full max-w-6xl mx-auto">
+          <div class="edit-studio-layout">
+            <!-- Left: Current Image (Large) -->
+            <div class="edit-studio-image-column">
+              <div class="card p-6 h-full">
+                <div class="flex justify-between items-center mb-2">
+                  <label class="form-label m-0">Current Image</label>
+                  <span id="editStudioVersionLabel" class="text-sm text-muted">Original</span>
+                </div>
+                <div id="editStudioImagePreview" class="edit-studio-image-preview">
+                  <!-- Current image will be inserted here -->
+                  <div class="edit-studio-placeholder">Select an image to edit from the Generate tab</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Edit Prompt -->
+            <div class="edit-studio-prompt-column">
+              <div class="card p-6 h-full prompt-card">
+                <div class="flex justify-between items-center mb-2">
+                  <label class="form-label m-0">Edit Prompt</label>
+                </div>
+                <textarea id="editStudioPrompt" class="textarea prompt-textarea bg-background" 
+                  placeholder="Describe the edits you want to make..."></textarea>
+                <div class="flex gap-3 mt-4">
+                  <button id="editStudioGenerateBtn" class="btn btn-primary w-full" disabled>Generate Edit</button>
+                  <button id="editStudioStopBtn" class="btn btn-destructive hidden">Stop</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Edit History Timeline -->
+        <section id="editHistorySection" class="w-full max-w-6xl mx-auto mt-4">
+          <div class="card p-4">
+            <div class="flex justify-between items-center mb-3">
+              <label class="form-label m-0">Edit History</label>
+              <span id="editHistoryCount" class="text-sm text-muted">0 versions</span>
+            </div>
+            <div id="editStudioHistoryTimeline" class="edit-history-timeline">
+              <!-- History thumbnails will be inserted here -->
+              <div class="edit-history-placeholder text-muted text-sm">Edit history will appear here</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="imageLightbox" class="lightbox">
+    <div class="backdrop"></div>
+    <div class="lightbox-content">
+      <button id="closeLightbox" class="lightbox-close">&times;</button>
+      <div id="lightboxImageContainer" class="lightbox-image-container">
+        <!-- Image will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="edit-modal">
+    <div class="backdrop bg-black/50"></div>
+    <div class="modal-content w-full max-w-lg">
+      <button id="closeEditModal" class="modal-close">&times;</button>
+      <h2 class="text-xl font-bold mb-4">Edit Image</h2>
+      <div class="flex flex-col gap-4">
+        <div>
+          <label class="form-label">Describe edits to make</label>
+          <textarea id="editInstructions" class="textarea"
+            placeholder="e.g. 'Make the apples red instead of green'"></textarea>
+        </div>
+        <div class="flex justify-end">
+          <button id="submitEdit" class="btn btn-primary" disabled>Apply Edits</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Skill Modal -->
+  <div id="newSkillModal" class="edit-modal">
+    <div class="backdrop bg-black/50"></div>
+    <div class="modal-content w-full max-w-lg">
+      <button id="closeNewSkillModal" class="modal-close">&times;</button>
+      <h2 class="text-xl font-bold mb-4">New Skill</h2>
+      <div class="flex flex-col gap-4">
+        <div>
+          <label class="form-label">Enter Skill Code</label>
+          <input type="text" id="newSkillCodeInput" class="input" placeholder="e.g., P027" maxlength="5" style="text-transform: uppercase;">
+          <p class="text-sm text-muted mt-2">Format: 1 letter + up to 3 numbers (e.g., P027, M123)</p>
+        </div>
+        <div id="skillExistsWarning" class="skill-exists-warning hidden">
+          <p>This skill already has images. Would you like to load it instead?</p>
+          <div class="flex gap-3 mt-2">
+            <button id="loadExistingSkillBtn" class="btn btn-primary">Load Existing Skill</button>
+            <button id="cancelSkillBtn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+        <div id="skillConfirmSection" class="flex justify-end">
+          <button id="confirmNewSkillBtn" class="btn btn-primary" disabled>Start New Skill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+
+</html>

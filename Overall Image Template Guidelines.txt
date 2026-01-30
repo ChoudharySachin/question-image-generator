@@ -1,0 +1,59 @@
+﻿Overall Image Template Guidelines
+Figma conventions
+* Brand foundations
+   * Colors: Primary Blue #478CFF. Secondary Orange #FFAA00. Graphs secondary Pink #F391B6. Fills use lighter tints 100–300 such as Blue 100 #D6E9FF and Orange 200 #FFE799.
+   * Fonts: Poppins. Math: LaTeX.
+   * Line thickness: 2D base 4–6 for 800×800. General base 6–8 for 800×800. Scale with export size.
+   * Dimensions: Do not exceed HD. Prefer under 1080:720. Keep white space. Prepare Vertical, Horizontal, Square variants.
+* Grids, axes, geometry
+   * Grid thickness 1. Major and minor at 50% opacity. Axes 100% opacity in black or Grey #1D233A.
+   * Use clear arrowheads on axes and number lines.
+   * Venn and shapes use brand tints in 100–300 with consistent stroke across overlaps.
+* Real‑life or imported objects
+   * Watermark‑free, high clarity, background removed, style‑aligned.
+   * Digital displays: Numbers = Digital Numbers (Figma). Labels = Micro 5 (Figma).
+* 3D and 2D shapes
+   * 3D: Prefer “Quick 3D” plugin. Fills are lighter tints of border colors.
+   * 2D: Follow base thickness. Ensure label legibility at final size.
+* Tables
+   * Outline in brand blue. Font Poppins. Math in LaTeX. If LaTeX tables, defaults are fine; otherwise match brand stroke.
+* Padding, background, sizing
+   * Minimize padding. Crop tight while preserving white space.
+   * Background white or transparent only.
+   * Maintain consistent line weight within a set.
+* Annotations and math
+   * Use LaTeX for symbols and expressions. Use black for small helper marks.
+* Special cases
+   * Place value blocks: reuse skill slide charts where possible; avoid answer‑revealing charts.
+   * Basic operations, patterns, angles, freestyle: apply brand color, thickness, and sizing rules; test a few export sizes.
+AI conventions
+* Brand parameters
+   * Colors: Blue #478CFF. Orange #FFAA00. Pink #F391B6 for contrast. Gridlines 50% opacity. Axes black or Grey #1D233A.
+   * Fonts: Poppins equivalent for text where possible. Math: LaTeX.
+   * Lines: LaTeX/TikZ defaults OK for tables; slightly thicker for graphs and shapes for clarity.
+   * Dimensions: Keep ≤1080:720 equivalent. Maintain margins. Provide aspect variants if needed.
+* Graphs and coordinate systems
+   * Cartesian: axis lines to middle with arrows. Grid on. Primary plots in #478CFF. Secondary series in #FFAA00 or #F391B6.
+   * Number lines: >= stealth arrowheads. Readable ticks. Avoid label overlap.
+   * Simultaneous or linear with tables: show major grid. Include data tables when helpful. Use brand blue for rules.
+* Non‑linear graphs and points
+   * Curves: thick #478CFF line. Minor and major grids visible.
+   * Points: plot in Orange #FFAA00 with filled markers; offset labels to avoid overlap.
+* Tables via LaTeX
+   * Clear rules. Bold headers and first column when appropriate. Left‑align numbers.
+* Image requests vs direct creation
+   * Graphs made in Desmos/GeoGebra must be submitted as image requests with equations and parameters included.
+   * Simple non‑graph images (triangles, lines, rectangles, circles) should be created directly, following brand parameters.
+* Finalization and export
+   * Background transparent or white only. Trim margins. Verify readability at in‑app sizes; render higher and downscale if needed.
+Shared basic template parameters
+* Primary: Blue 400 #478CFF
+* Secondary: Orange 500 #FFAA00. Pink 400 #F391B6 for graphs
+* Fills: Blue 100 #D6E9FF. Orange 200 #FFE799
+* Fonts: Poppins. Math: LaTeX
+* Font size: Follow scale. Ensure readability at final export
+* Dimensions: Under 1080:720. Maintain white space. Prepare Vertical, Horizontal, Square
+* Line thickness: 6–8 base for 800×800. 2D can use 4–6. Scale with export size
+* Grids: thickness 1. 50% opacity for gridlines. Axes 100% in black or Grey #1D233A
+* Background: White or transparent
+* Padding: Minimize
